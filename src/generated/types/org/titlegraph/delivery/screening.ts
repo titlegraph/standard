@@ -16,21 +16,23 @@ const id = 'org.titlegraph.delivery.screening'
 
 export interface Main {
   $type: 'org.titlegraph.delivery.screening'
-  /** Pointer to the org.titlegraph.delivery.venue. */
-  venueRef: string
-  /** e.g., 'Auditorium 4', 'IMAX', or 'Grand Théâtre Lumière'. */
+  assetRef: string
+  venueRef?: string
+  venueName?: string
+  city?: string
   screenName?: string
   startTime: string
-  /** Optional for physical screenings. */
   endTime?: string
-  /** Pointer to the org.titlegraph.catalog.movie being shown. */
-  assetRef?: string
-  /** Fallback title if assetRef is missing (e.g., for unlinked indie festival shorts). */
-  title?: string
-  /** Direct link to point-of-sale (Fandango, Atom, or Festival box office). */
-  ticketUrl?: string
-  /** Flag for festival or world premieres. */
   isPremiere?: boolean
+  premiereType?:
+    | 'world'
+    | 'international'
+    | 'north_american'
+    | 'european'
+    | 'national'
+    | 'regional'
+  ticketUrl?: string
+  createdAt: string
   [k: string]: unknown
 }
 

@@ -762,20 +762,30 @@ export const schemaDict = {
         type: 'record',
         key: 'tid',
         description:
-          'A scheduled physical exhibition of a film. Semantically maps to schema.org/ScreeningEvent.',
+          'A festival premiere, market screening, or theatrical showtime for a TitleGraph asset.',
         record: {
           type: 'object',
-          required: ['venueRef', 'startTime'],
+          required: ['assetRef', 'startTime', 'createdAt'],
           properties: {
-            venueRef: {
+            assetRef: {
               type: 'string',
               format: 'at-uri',
-              description: 'Pointer to the org.titlegraph.delivery.venue.',
+            },
+            venueRef: {
+              type: 'string',
+              maxLength: 300,
+            },
+            venueName: {
+              type: 'string',
+              maxLength: 200,
+            },
+            city: {
+              type: 'string',
+              maxLength: 120,
             },
             screenName: {
               type: 'string',
-              description:
-                "e.g., 'Auditorium 4', 'IMAX', or 'Grand Théâtre Lumière'.",
+              maxLength: 120,
             },
             startTime: {
               type: 'string',
@@ -784,28 +794,29 @@ export const schemaDict = {
             endTime: {
               type: 'string',
               format: 'datetime',
-              description: 'Optional for physical screenings.',
             },
-            assetRef: {
-              type: 'string',
-              format: 'at-uri',
-              description:
-                'Pointer to the org.titlegraph.catalog.movie being shown.',
+            isPremiere: {
+              type: 'boolean',
             },
-            title: {
+            premiereType: {
               type: 'string',
-              description:
-                'Fallback title if assetRef is missing (e.g., for unlinked indie festival shorts).',
+              enum: [
+                'world',
+                'international',
+                'north_american',
+                'european',
+                'national',
+                'regional',
+              ],
             },
             ticketUrl: {
               type: 'string',
               format: 'uri',
-              description:
-                'Direct link to point-of-sale (Fandango, Atom, or Festival box office).',
+              maxLength: 1000,
             },
-            isPremiere: {
-              type: 'boolean',
-              description: 'Flag for festival or world premieres.',
+            createdAt: {
+              type: 'string',
+              format: 'datetime',
             },
           },
         },
@@ -861,27 +872,47 @@ export const schemaDict = {
         type: 'record',
         key: 'tid',
         description:
-          'A claim of representation between an entity and a representative.',
+          'Declares talent representation (subject = DID) or film/series sales representation (subject = AT-URI).',
         record: {
           type: 'object',
-          required: ['subject', 'representative', 'role'],
+          required: ['subject', 'representative', 'role', 'createdAt'],
           properties: {
             subject: {
               type: 'string',
-              description:
-                'The DID of the person, or the AT-URI of the asset (e.g., a Movie) being represented.',
+              maxLength: 500,
             },
             representative: {
               type: 'string',
               format: 'did',
-              description:
-                'The DID of the agent, manager, publicist, or firm providing the representation.',
             },
             role: {
               type: 'string',
               maxLength: 100,
-              description:
-                "The specific capacity of the representation (e.g., 'Talent Manager', 'Sales Agent', 'Legal Counsel').",
+            },
+            marketBadge: {
+              type: 'string',
+              maxLength: 80,
+            },
+            availableTerritories: {
+              type: 'array',
+              maxLength: 40,
+              items: {
+                type: 'string',
+                maxLength: 60,
+              },
+            },
+            soldTerritories: {
+              type: 'array',
+              maxLength: 40,
+              items: {
+                type: 'string',
+                maxLength: 60,
+              },
+            },
+            contactUrl: {
+              type: 'string',
+              format: 'uri',
+              maxLength: 1000,
             },
             createdAt: {
               type: 'string',

@@ -16,13 +16,14 @@ const id = 'org.titlegraph.social.representation'
 
 export interface Main {
   $type: 'org.titlegraph.social.representation'
-  /** The DID of the person, or the AT-URI of the asset (e.g., a Movie) being represented. */
   subject: string
-  /** The DID of the agent, manager, publicist, or firm providing the representation. */
   representative: string
-  /** The specific capacity of the representation (e.g., 'Talent Manager', 'Sales Agent', 'Legal Counsel'). */
   role: string
-  createdAt?: string
+  marketBadge?: string
+  availableTerritories?: string[]
+  soldTerritories?: string[]
+  contactUrl?: string
+  createdAt: string
   [k: string]: unknown
 }
 
