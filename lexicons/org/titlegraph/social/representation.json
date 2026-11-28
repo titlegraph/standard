@@ -5,24 +5,52 @@
     "main": {
       "type": "record",
       "key": "tid",
-      "description": "A claim of representation between an entity and a representative.",
+      "description": "Declares talent representation (subject = DID) or film/series sales representation (subject = AT-URI).",
       "record": {
         "type": "object",
-        "required": ["subject", "representative", "role"],
+        "required": [
+          "subject",
+          "representative",
+          "role",
+          "createdAt"
+        ],
         "properties": {
           "subject": {
             "type": "string",
-            "description": "The DID of the person, or the AT-URI of the asset (e.g., a Movie) being represented."
+            "maxLength": 500
           },
           "representative": {
             "type": "string",
-            "format": "did",
-            "description": "The DID of the agent, manager, publicist, or firm providing the representation."
+            "format": "did"
           },
           "role": {
             "type": "string",
-            "maxLength": 100,
-            "description": "The specific capacity of the representation (e.g., 'Talent Manager', 'Sales Agent', 'Legal Counsel')."
+            "maxLength": 100
+          },
+          "marketBadge": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "availableTerritories": {
+            "type": "array",
+            "maxLength": 40,
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "soldTerritories": {
+            "type": "array",
+            "maxLength": 40,
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "contactUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 1000
           },
           "createdAt": {
             "type": "string",

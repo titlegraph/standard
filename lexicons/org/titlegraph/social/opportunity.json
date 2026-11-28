@@ -1,0 +1,101 @@
+{
+  "lexicon": 1,
+  "id": "org.titlegraph.social.opportunity",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "An open casting call or crew collaboration breakdown.",
+      "record": {
+        "type": "object",
+        "required": [
+          "category",
+          "roleTitle",
+          "description",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "assetRef": {
+            "type": "string",
+            "format": "at-uri"
+          },
+          "projectTitle": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "cast",
+              "crew"
+            ]
+          },
+          "roleTitle": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "isRemote": {
+            "type": "boolean"
+          },
+          "unionStatus": {
+            "type": "string",
+            "enum": [
+              "union",
+              "non_union",
+              "both"
+            ]
+          },
+          "compensationType": {
+            "type": "string",
+            "enum": [
+              "paid",
+              "scale",
+              "deferred",
+              "copy_credit_meals"
+            ]
+          },
+          "rateDetails": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "playingAgeRange": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "shootDates": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
