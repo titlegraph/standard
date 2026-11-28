@@ -1,0 +1,54 @@
+{
+  "lexicon": 1,
+  "id": "org.titlegraph.social.collectionItem",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "Links a TitleGraph media asset into an org.titlegraph.social.collection.",
+      "record": {
+        "type": "object",
+        "required": [
+          "collectionRef",
+          "assetRef",
+          "createdAt"
+        ],
+        "properties": {
+          "collectionRef": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the parent org.titlegraph.social.collection record."
+          },
+          "assetRef": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the movie, series, season, or episode."
+          },
+          "position": {
+            "type": "integer",
+            "description": "Optional sort/rank order inside the collection."
+          },
+          "sectionLabel": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Optional festival section or grouping (e.g., 'World Cinema Dramatic Competition', 'Midnight')."
+          },
+          "awardWon": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional festival prize or honor (e.g., 'Grand Jury Prize Winner', 'Audience Award')."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Curator blurb, programmer note, or personal note."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

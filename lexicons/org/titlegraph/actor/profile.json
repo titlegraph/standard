@@ -2,29 +2,112 @@
   "lexicon": 1,
   "id": "org.titlegraph.actor.profile",
   "defs": {
+    "externalLink": {
+      "type": "object",
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 1000
+        }
+      }
+    },
+    "submissionConfig": {
+      "type": "object",
+      "description": "Configuration hook for accepting film, script, or representation submissions (Phase C).",
+      "properties": {
+        "acceptingSubmissions": {
+          "type": "boolean"
+        },
+        "guidelines": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "externalSubmissionUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
     "main": {
       "type": "record",
       "key": "literal:self",
-      "description": "Links an AT Protocol actor to their industry identity and external registry person IDs (e.g. Wikidata Q-ID).",
+      "description": "Links an AT Protocol actor to their industry media kit, organization type, and external registry IDs.",
       "record": {
         "type": "object",
         "required": [
           "createdAt"
         ],
         "properties": {
+          "actorType": {
+            "type": "string",
+            "enum": [
+              "individual",
+              "agency",
+              "sales_agent",
+              "festival",
+              "production_company",
+              "distributor"
+            ]
+          },
           "creditedName": {
             "type": "string",
-            "maxLength": 200,
-            "description": "Primary professional name used in film and television credits."
+            "maxLength": 200
+          },
+          "headline": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "e.g., 'Lead Actor • SAG-AFTRA' or 'International Film Sales & Packaging'."
           },
           "bio": {
             "type": "string",
-            "maxLength": 4000,
-            "description": "Professional biography."
+            "maxLength": 4000
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Primary base or local-hire markets (e.g., 'Los Angeles • London')."
+          },
+          "playingAgeRange": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Opt-in casting age range (e.g., '25-35')"
+          },
+          "unionAffiliations": {
+            "type": "array",
+            "maxLength": 12,
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "reelUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Demo reel, sizzle reel, or festival trailer URL."
+          },
+          "externalLinks": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "ref",
+              "ref": "#externalLink"
+            }
+          },
+          "submissionConfig": {
+            "type": "ref",
+            "ref": "#submissionConfig"
           },
           "proprietaryIds": {
             "type": "array",
-            "description": "External person registry IDs claimed by this user (e.g. system='wikidata', id='Q42930').",
             "items": {
               "type": "ref",
               "ref": "org.titlegraph.catalog.core#proprietaryId"

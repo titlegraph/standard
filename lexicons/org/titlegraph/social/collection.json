@@ -1,0 +1,56 @@
+{
+  "lexicon": 1,
+  "id": "org.titlegraph.social.collection",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "any",
+      "description": "A user watchlist, curated list, official film festival lineup, or sales agent market slate.",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "purpose",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Display name (e.g., 'Watchlist', '2026 Sundance Official Selection', 'AFM 2026 Slate')."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "watchlist",
+              "list",
+              "festival_lineup",
+              "sales_slate"
+            ],
+            "description": "Determines how the collection is presented and whether items generate festival laurels."
+          },
+          "year": {
+            "type": "integer",
+            "description": "Optional edition year for annual festival lineups or year-end lists."
+          },
+          "isRanked": {
+            "type": "boolean",
+            "description": "Whether items should display 1, 2, 3... rank numbers."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
