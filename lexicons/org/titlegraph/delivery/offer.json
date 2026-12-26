@@ -4,11 +4,15 @@
   "defs": {
     "main": {
       "type": "record",
-      "key": "tid",
+      "key": "any",
       "description": "Represents the availability of a specific asset on a specific platform.",
       "record": {
         "type": "object",
-        "required": ["assetRef", "platformRef", "licenseType"],
+        "required": [
+          "assetRef",
+          "platformRef",
+          "licenseType"
+        ],
         "properties": {
           "assetRef": {
             "type": "string",
@@ -21,7 +25,13 @@
           },
           "licenseType": {
             "type": "string",
-            "enum": ["SVOD", "AVOD", "TVOD", "EST", "FAST"]
+            "enum": [
+              "SVOD",
+              "AVOD",
+              "TVOD",
+              "EST",
+              "FAST"
+            ]
           },
           "watchUrl": {
             "type": "string",
@@ -30,17 +40,17 @@
           },
           "allowedTerritories": {
             "type": "array",
-            "items": { 
-              "type": "string", 
-              "maxLength": 30 
+            "items": {
+              "type": "string",
+              "maxLength": 30
             },
             "description": "Geographic regions. Supports ISO 3166-1 alpha-2 ('US'), ISO 3166-2 ('US-CA'), or prefixed hyper-local codes ('zip:US:90210', 'dma:501'). If omitted/empty, implies worldwide availability."
           },
           "excludedTerritories": {
             "type": "array",
-            "items": { 
-              "type": "string", 
-              "maxLength": 30 
+            "items": {
+              "type": "string",
+              "maxLength": 30
             },
             "description": "Geographic regions where the offer is explicitly blocked, supporting the same formats as allowedTerritories."
           },

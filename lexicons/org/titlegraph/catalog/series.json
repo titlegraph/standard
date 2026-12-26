@@ -5,7 +5,7 @@
     "main": {
       "type": "record",
       "description": "An episodic television show. Semantically maps to schema.org/TVSeries.",
-      "key": "tid",
+      "key": "any",
       "record": {
         "type": "object",
         "required": [

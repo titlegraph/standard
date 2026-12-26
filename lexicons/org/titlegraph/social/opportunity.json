@@ -5,10 +5,11 @@
     "main": {
       "type": "record",
       "key": "tid",
-      "description": "An open casting call or crew collaboration breakdown.",
+      "description": "An open casting call or crew collaboration breakdown attached to a TitleGraph project.",
       "record": {
         "type": "object",
         "required": [
+          "assetRef",
           "category",
           "roleTitle",
           "description",
@@ -18,7 +19,8 @@
         "properties": {
           "assetRef": {
             "type": "string",
-            "format": "at-uri"
+            "format": "at-uri",
+            "description": "AT-URI of the associated TitleGraph project record (org.titlegraph.catalog.movie, org.titlegraph.catalog.series, org.titlegraph.catalog.season, or org.titlegraph.catalog.episode)."
           },
           "projectTitle": {
             "type": "string",

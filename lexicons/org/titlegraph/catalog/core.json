@@ -13,7 +13,7 @@
         "canonicalRef": {
           "type": "string",
           "format": "at-uri",
-          "description": "Optional AT-URI pointing to the canonical parent catalog record (e.g., on @filmograph.io) that this spoke record overlays or enriches."
+          "description": "Optional AT-URI pointing to the canonical parent catalog record (e.g., on @openmdd.app) that this spoke record overlays or enriches."
         },
         "sourceRefs": {
           "type": "array",

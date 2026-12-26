@@ -5,7 +5,7 @@
     "main": {
       "type": "record",
       "description": "A single episode. Semantically maps to schema.org/TVEpisode.",
-      "key": "tid",
+      "key": "any",
       "record": {
         "type": "object",
         "required": [

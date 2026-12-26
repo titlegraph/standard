@@ -5,7 +5,7 @@
     "main": {
       "type": "record",
       "description": "A standalone cinematic film. Semantically maps to schema.org/Movie.",
-      "key": "tid",
+      "key": "any",
       "record": {
         "type": "object",
         "required": [

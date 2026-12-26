@@ -5,7 +5,7 @@
     "main": {
       "type": "record",
       "description": "A single season, part, or volume of a series. Semantically maps to schema.org/TVSeason.",
-      "key": "tid",
+      "key": "any",
       "record": {
         "type": "object",
         "required": [

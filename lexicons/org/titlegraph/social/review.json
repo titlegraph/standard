@@ -4,35 +4,79 @@
   "defs": {
     "main": {
       "type": "record",
-      "key": "tid",
-      "description": "A public review and rating for a media asset.",
+      "key": "any",
+      "description": "A public review, rating, or linked long-form AT Protocol article for a media asset.",
       "record": {
         "type": "object",
-        "required": ["subject", "createdAt"],
+        "required": [
+          "subject",
+          "createdAt"
+        ],
         "properties": {
-          "subject": { 
-            "type": "string", 
-            "format": "at-uri", 
-            "description": "Pointer to the specific movie, episode, or series being reviewed." 
+          "subject": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the movie, series, season, or episode being reviewed."
           },
-          "rating": { 
-            "type": "integer", 
-            "minimum": 1, 
-            "maximum": 10, 
-            "description": "A 1 to 10 scale (allows for 5 stars with half-stars)." 
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Optional 1 to 10 rating (maps to 5 stars with half-stars)."
           },
-          "text": { 
-            "type": "string", 
-            "maxLength": 10000, 
-            "description": "The written body of the review." 
+          "headline": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional review title or linked blog article headline."
           },
-          "containsSpoilers": { 
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "description": "Written review body, or an excerpt/summary when linking a long-form blog document."
+          },
+          "documentRef": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Optional AT-URI of the full long-form blog record (e.g. site.standard.document, pub.leaflet.document, app.greengale.document, or com.whtwnd.blog.entry)."
+          },
+          "documentCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "Optional CID pinning a specific revision of documentRef."
+          },
+          "externalUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 1000,
+            "description": "Canonical web URL where the full long-form article is hosted."
+          },
+          "publicationName": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "Display name of the publication or AT blogging platform (e.g. 'Leaflet', 'Standard.site')."
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 1000,
+            "description": "Optional resolved cover or OpenGraph image URL for the linked article."
+          },
+          "bskyPostUri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Optional AT-URI of an associated Bluesky discussion post (e.g. from site.standard.document#bskyPostRef)."
+          },
+          "containsSpoilers": {
             "type": "boolean",
-            "description": "Flag to allow the UI to blur the text."
+            "description": "Flag allowing the UI to shield plot spoilers."
           },
-          "createdAt": { 
-            "type": "string", 
-            "format": "datetime" 
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
           }
         }
       }
