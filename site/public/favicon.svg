@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M25 20 L25 80 L80 50 Z" fill="none" stroke="#6366F1" stroke-width="6" stroke-linejoin="round" />
+  <line x1="25" y1="50" x2="80" y2="50" stroke="#6366F1" stroke-width="6" />
+  <line x1="25" y1="20" x2="45" y2="50" stroke="#6366F1" stroke-width="6" />
+  <line x1="25" y1="80" x2="45" y2="50" stroke="#6366F1" stroke-width="6" />
+  <circle cx="25" cy="20" r="8" fill="#6366F1" />
+  <circle cx="25" cy="80" r="8" fill="#6366F1" />
+  <circle cx="80" cy="50" r="8" fill="#6366F1" />
+  <circle cx="45" cy="50" r="8" fill="#6366F1" />
+</svg>

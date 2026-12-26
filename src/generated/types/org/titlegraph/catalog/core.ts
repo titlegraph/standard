@@ -17,7 +17,7 @@ const id = 'org.titlegraph.catalog.core'
 /** Foundational metadata shared across all TitleGraph media assets. */
 export interface Metadata {
   $type?: 'org.titlegraph.catalog.core#metadata'
-  /** Optional AT-URI pointing to the canonical parent catalog record (e.g., on @filmograph.io) that this spoke record overlays or enriches. */
+  /** Optional AT-URI pointing to the canonical parent catalog record (e.g., on @openmdd.app) that this spoke record overlays or enriches. */
   canonicalRef?: string
   /** AT-URIs of third-party or filmmaker catalog records adopted or merged into this canonical record. */
   sourceRefs?: string[]

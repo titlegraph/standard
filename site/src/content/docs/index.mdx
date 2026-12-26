@@ -1,0 +1,79 @@
+---
+title: TitleGraph — Open Media Graph for the AT Protocol
+description: The open, decentralized AT Protocol lexicon standard for movies, television, streaming availability, theatrical exhibition, festivals, and talent.
+template: splash
+hero:
+  title: |
+    The open media graph
+    for the AT Protocol.
+  tagline: TitleGraph is a decentralized lexicon standard for cataloging films and series, syndicating streaming and theatrical availability, verifying cast and crew credits, and anchoring discussions across Bluesky and the Atmosphere.
+  actions:
+    - text: Read the Documentation
+      link: /guides/architecture/
+      icon: right-arrow
+    - text: Browse Lexicon Schemas
+      link: /lexicons/
+      variant: secondary
+    - text: Explore on OpenMDb.app
+      link: https://openmdb.app
+      icon: external
+      variant: minimal
+---
+
+## Separating Art, Availability, and Social Context
+
+Legacy entertainment databases lock creative works, commercial availability, talent representation, and audience conversations inside proprietary silos. TitleGraph separates them into composable, cryptographically signed AT Protocol records owned by the actors who author them.
+
+<div class="tg-grid">
+  <div class="tg-card">
+    <span class="tg-badge">org.titlegraph.catalog.*</span>
+    <h3>Catalog &amp; Credits</h3>
+    <p>Canonical and spoke records mapped to <code>schema.org/CreativeWork</code> for movies, series, seasons, episodes, and decentralized cast &amp; crew credit claims.</p>
+  </div>
+  <div class="tg-card">
+    <span class="tg-badge">org.titlegraph.delivery.*</span>
+    <h3>Streaming &amp; Exhibition</h3>
+    <p>Platform offers (SVOD, AVOD, TVOD, EST, FAST) with ISO &amp; hyper-local territory rules, 24/7 linear channels, EPG broadcasts, venues, and festival premieres.</p>
+  </div>
+  <div class="tg-card">
+    <span class="tg-badge">org.titlegraph.social.*</span>
+    <h3>Reviews, Lists &amp; Markets</h3>
+    <p>Ratings, long-form AT Protocol blog reviews, personal watchlists, verified festival Official Selection laurels, territory sales slates, and casting breakdowns.</p>
+  </div>
+  <div class="tg-card">
+    <span class="tg-badge">org.titlegraph.actor.*</span>
+    <h3>Industry Profiles</h3>
+    <p>Self-sovereign profiles for individuals, agencies, sales agents, festivals, production companies, and distributors bridged to Wikidata and IMDb identifiers.</p>
+  </div>
+</div>
+
+---
+
+## Native Interoperability Across the Atmosphere
+
+Streaming services publish availability offers on their own Personal Data Servers (PDS), while social clients and catalog bots attach `titlegraphUri` directly to `app.bsky.feed.post` records so AppViews like **[OpenMDb.app](https://openmdb.app)** automatically organize decentralized Bluesky conversations around every movie, series, season, and episode.
+
+```json
+// 1. Streaming availability published on a platform's PDS (org.titlegraph.delivery.offer)
+{
+  "$type": "org.titlegraph.delivery.offer",
+  "assetRef": "at://did:plc:exampleplatform/org.titlegraph.catalog.movie/dune-part-two",
+  "platformRef": "did:web:stream.example.com",
+  "licenseType": "TVOD",
+  "watchUrl": "https://stream.example.com/watch/dune-part-two",
+  "allowedTerritories": ["US", "CA"],
+  "excludedTerritories": ["zip:US:90210"],
+  "price": 1499,
+  "currency": "USD"
+}
+```
+
+```json
+// 2. Bluesky post anchored to a TitleGraph asset (app.bsky.feed.post)
+{
+  "$type": "app.bsky.feed.post",
+  "text": "What a third act. Every frame in IMAX felt monumental. #FilmSky",
+  "createdAt": "2026-11-15T20:30:00.000Z",
+  "titlegraphUri": "at://did:plc:openmdb/org.titlegraph.catalog.movie/3lb6exampletid"
+}
+```

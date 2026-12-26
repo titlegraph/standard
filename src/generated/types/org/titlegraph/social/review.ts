@@ -16,15 +16,30 @@ const id = 'org.titlegraph.social.review'
 
 export interface Main {
   $type: 'org.titlegraph.social.review'
-  /** Pointer to the specific movie, episode, or series being reviewed. */
+  /** AT-URI of the movie, series, season, or episode being reviewed. */
   subject: string
-  /** A 1 to 10 scale (allows for 5 stars with half-stars). */
+  /** Optional 1 to 10 rating (maps to 5 stars with half-stars). */
   rating?: number
-  /** The written body of the review. */
+  /** Optional review title or linked blog article headline. */
+  headline?: string
+  /** Written review body, or an excerpt/summary when linking a long-form blog document. */
   text?: string
-  /** Flag to allow the UI to blur the text. */
+  /** Optional AT-URI of the full long-form blog record (e.g. site.standard.document, pub.leaflet.document, app.greengale.document, or com.whtwnd.blog.entry). */
+  documentRef?: string
+  /** Optional CID pinning a specific revision of documentRef. */
+  documentCid?: string
+  /** Canonical web URL where the full long-form article is hosted. */
+  externalUrl?: string
+  /** Display name of the publication or AT blogging platform (e.g. 'Leaflet', 'Standard.site'). */
+  publicationName?: string
+  /** Optional resolved cover or OpenGraph image URL for the linked article. */
+  coverImageUrl?: string
+  /** Optional AT-URI of an associated Bluesky discussion post (e.g. from site.standard.document#bskyPostRef). */
+  bskyPostUri?: string
+  /** Flag allowing the UI to shield plot spoilers. */
   containsSpoilers?: boolean
   createdAt: string
+  updatedAt?: string
   [k: string]: unknown
 }
 

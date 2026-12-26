@@ -1,0 +1,8 @@
+# Build output
+dist/
+.astro/
+node_modules/
+
+# Auto-generated from ../lexicons at build time by scripts/sync-lexicons.mjs
+src/content/docs/lexicons/
+public/lexicons/

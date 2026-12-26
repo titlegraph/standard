@@ -10,6 +10,133 @@ import {
 import { type $Typed, is$typed, maybe$typed } from './util.js'
 
 export const schemaDict = {
+  OrgTitlegraphActorProfile: {
+    lexicon: 1,
+    id: 'org.titlegraph.actor.profile',
+    defs: {
+      externalLink: {
+        type: 'object',
+        required: ['label', 'url'],
+        properties: {
+          label: {
+            type: 'string',
+            maxLength: 80,
+          },
+          url: {
+            type: 'string',
+            format: 'uri',
+            maxLength: 1000,
+          },
+        },
+      },
+      submissionConfig: {
+        type: 'object',
+        description:
+          'Configuration hook for accepting film, script, or representation submissions (Phase C).',
+        properties: {
+          acceptingSubmissions: {
+            type: 'boolean',
+          },
+          guidelines: {
+            type: 'string',
+            maxLength: 2000,
+          },
+          externalSubmissionUrl: {
+            type: 'string',
+            format: 'uri',
+          },
+        },
+      },
+      main: {
+        type: 'record',
+        key: 'literal:self',
+        description:
+          'Links an AT Protocol actor to their industry media kit, organization type, and external registry IDs.',
+        record: {
+          type: 'object',
+          required: ['createdAt'],
+          properties: {
+            actorType: {
+              type: 'string',
+              enum: [
+                'individual',
+                'agency',
+                'sales_agent',
+                'festival',
+                'production_company',
+                'distributor',
+              ],
+            },
+            creditedName: {
+              type: 'string',
+              maxLength: 200,
+            },
+            headline: {
+              type: 'string',
+              maxLength: 160,
+              description:
+                "e.g., 'Lead Actor • SAG-AFTRA' or 'International Film Sales & Packaging'.",
+            },
+            bio: {
+              type: 'string',
+              maxLength: 4000,
+            },
+            location: {
+              type: 'string',
+              maxLength: 160,
+              description:
+                "Primary base or local-hire markets (e.g., 'Los Angeles • London').",
+            },
+            playingAgeRange: {
+              type: 'string',
+              maxLength: 40,
+              description: "Opt-in casting age range (e.g., '25-35')",
+            },
+            unionAffiliations: {
+              type: 'array',
+              maxLength: 12,
+              items: {
+                type: 'string',
+                maxLength: 40,
+              },
+            },
+            reelUrl: {
+              type: 'string',
+              format: 'uri',
+              description: 'Demo reel, sizzle reel, or festival trailer URL.',
+            },
+            externalLinks: {
+              type: 'array',
+              maxLength: 10,
+              items: {
+                type: 'ref',
+                ref: 'lex:org.titlegraph.actor.profile#externalLink',
+              },
+            },
+            submissionConfig: {
+              type: 'ref',
+              ref: 'lex:org.titlegraph.actor.profile#submissionConfig',
+            },
+            proprietaryIds: {
+              type: 'array',
+              items: {
+                type: 'ref',
+                ref: 'lex:org.titlegraph.catalog.core#proprietaryId',
+              },
+            },
+            createdAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+            updatedAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+          },
+        },
+      },
+    },
+  },
   OrgTitlegraphCatalogCore: {
     lexicon: 1,
     id: 'org.titlegraph.catalog.core',
@@ -24,7 +151,7 @@ export const schemaDict = {
             type: 'string',
             format: 'at-uri',
             description:
-              'Optional AT-URI pointing to the canonical parent catalog record (e.g., on @filmograph.io) that this spoke record overlays or enriches.',
+              'Optional AT-URI pointing to the canonical parent catalog record (e.g., on @openmdd.app) that this spoke record overlays or enriches.',
           },
           sourceRefs: {
             type: 'array',
@@ -358,7 +485,7 @@ export const schemaDict = {
         type: 'record',
         description:
           'A single episode. Semantically maps to schema.org/TVEpisode.',
-        key: 'tid',
+        key: 'any',
         record: {
           type: 'object',
           required: [
@@ -421,7 +548,7 @@ export const schemaDict = {
         type: 'record',
         description:
           'A standalone cinematic film. Semantically maps to schema.org/Movie.',
-        key: 'tid',
+        key: 'any',
         record: {
           type: 'object',
           required: ['openGraphType', 'schemaUrl', 'metadata'],
@@ -469,7 +596,7 @@ export const schemaDict = {
         type: 'record',
         description:
           'A single season, part, or volume of a series. Semantically maps to schema.org/TVSeason.',
-        key: 'tid',
+        key: 'any',
         record: {
           type: 'object',
           required: [
@@ -537,7 +664,7 @@ export const schemaDict = {
         type: 'record',
         description:
           'An episodic television show. Semantically maps to schema.org/TVSeries.',
-        key: 'tid',
+        key: 'any',
         record: {
           type: 'object',
           required: ['openGraphType', 'schemaUrl', 'metadata'],
@@ -685,7 +812,7 @@ export const schemaDict = {
     defs: {
       main: {
         type: 'record',
-        key: 'tid',
+        key: 'any',
         description:
           'Represents the availability of a specific asset on a specific platform.',
         record: {
@@ -864,6 +991,202 @@ export const schemaDict = {
       },
     },
   },
+  OrgTitlegraphSocialCollection: {
+    lexicon: 1,
+    id: 'org.titlegraph.social.collection',
+    defs: {
+      main: {
+        type: 'record',
+        key: 'any',
+        description:
+          'A user watchlist, curated list, official film festival lineup, or sales agent market slate.',
+        record: {
+          type: 'object',
+          required: ['title', 'purpose', 'createdAt'],
+          properties: {
+            title: {
+              type: 'string',
+              maxLength: 200,
+              description:
+                "Display name (e.g., 'Watchlist', '2026 Sundance Official Selection', 'AFM 2026 Slate').",
+            },
+            description: {
+              type: 'string',
+              maxLength: 3000,
+            },
+            purpose: {
+              type: 'string',
+              enum: ['watchlist', 'list', 'festival_lineup', 'sales_slate'],
+              description:
+                'Determines how the collection is presented and whether items generate festival laurels.',
+            },
+            year: {
+              type: 'integer',
+              description:
+                'Optional edition year for annual festival lineups or year-end lists.',
+            },
+            isRanked: {
+              type: 'boolean',
+              description:
+                'Whether items should display 1, 2, 3... rank numbers.',
+            },
+            createdAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+            updatedAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+          },
+        },
+      },
+    },
+  },
+  OrgTitlegraphSocialCollectionItem: {
+    lexicon: 1,
+    id: 'org.titlegraph.social.collectionItem',
+    defs: {
+      main: {
+        type: 'record',
+        key: 'any',
+        description:
+          'Links a TitleGraph media asset into an org.titlegraph.social.collection.',
+        record: {
+          type: 'object',
+          required: ['collectionRef', 'assetRef', 'createdAt'],
+          properties: {
+            collectionRef: {
+              type: 'string',
+              format: 'at-uri',
+              description:
+                'AT-URI of the parent org.titlegraph.social.collection record.',
+            },
+            assetRef: {
+              type: 'string',
+              format: 'at-uri',
+              description: 'AT-URI of the movie, series, season, or episode.',
+            },
+            position: {
+              type: 'integer',
+              description: 'Optional sort/rank order inside the collection.',
+            },
+            sectionLabel: {
+              type: 'string',
+              maxLength: 120,
+              description:
+                "Optional festival section or grouping (e.g., 'World Cinema Dramatic Competition', 'Midnight').",
+            },
+            awardWon: {
+              type: 'string',
+              maxLength: 200,
+              description:
+                "Optional festival prize or honor (e.g., 'Grand Jury Prize Winner', 'Audience Award').",
+            },
+            notes: {
+              type: 'string',
+              maxLength: 1000,
+              description: 'Curator blurb, programmer note, or personal note.',
+            },
+            createdAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+          },
+        },
+      },
+    },
+  },
+  OrgTitlegraphSocialOpportunity: {
+    lexicon: 1,
+    id: 'org.titlegraph.social.opportunity',
+    defs: {
+      main: {
+        type: 'record',
+        key: 'tid',
+        description:
+          'An open casting call or crew collaboration breakdown attached to a TitleGraph project.',
+        record: {
+          type: 'object',
+          required: [
+            'assetRef',
+            'category',
+            'roleTitle',
+            'description',
+            'status',
+            'createdAt',
+          ],
+          properties: {
+            assetRef: {
+              type: 'string',
+              format: 'at-uri',
+              description:
+                'AT-URI of the associated TitleGraph project record (org.titlegraph.catalog.movie, org.titlegraph.catalog.series, org.titlegraph.catalog.season, or org.titlegraph.catalog.episode).',
+            },
+            projectTitle: {
+              type: 'string',
+              maxLength: 200,
+            },
+            category: {
+              type: 'string',
+              enum: ['cast', 'crew'],
+            },
+            roleTitle: {
+              type: 'string',
+              maxLength: 160,
+            },
+            department: {
+              type: 'string',
+              maxLength: 80,
+            },
+            description: {
+              type: 'string',
+              maxLength: 4000,
+            },
+            location: {
+              type: 'string',
+              maxLength: 160,
+            },
+            isRemote: {
+              type: 'boolean',
+            },
+            unionStatus: {
+              type: 'string',
+              enum: ['union', 'non_union', 'both'],
+            },
+            compensationType: {
+              type: 'string',
+              enum: ['paid', 'scale', 'deferred', 'copy_credit_meals'],
+            },
+            rateDetails: {
+              type: 'string',
+              maxLength: 160,
+            },
+            playingAgeRange: {
+              type: 'string',
+              maxLength: 40,
+            },
+            shootDates: {
+              type: 'string',
+              maxLength: 120,
+            },
+            status: {
+              type: 'string',
+              enum: ['open', 'closed'],
+            },
+            createdAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+            updatedAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+          },
+        },
+      },
+    },
+  },
   OrgTitlegraphSocialRepresentation: {
     lexicon: 1,
     id: 'org.titlegraph.social.representation',
@@ -929,8 +1252,9 @@ export const schemaDict = {
     defs: {
       main: {
         type: 'record',
-        key: 'tid',
-        description: 'A public review and rating for a media asset.',
+        key: 'any',
+        description:
+          'A public review, rating, or linked long-form AT Protocol article for a media asset.',
         record: {
           type: 'object',
           required: ['subject', 'createdAt'],
@@ -939,25 +1263,74 @@ export const schemaDict = {
               type: 'string',
               format: 'at-uri',
               description:
-                'Pointer to the specific movie, episode, or series being reviewed.',
+                'AT-URI of the movie, series, season, or episode being reviewed.',
             },
             rating: {
               type: 'integer',
               minimum: 1,
               maximum: 10,
               description:
-                'A 1 to 10 scale (allows for 5 stars with half-stars).',
+                'Optional 1 to 10 rating (maps to 5 stars with half-stars).',
+            },
+            headline: {
+              type: 'string',
+              maxLength: 300,
+              description:
+                'Optional review title or linked blog article headline.',
             },
             text: {
               type: 'string',
               maxLength: 10000,
-              description: 'The written body of the review.',
+              description:
+                'Written review body, or an excerpt/summary when linking a long-form blog document.',
+            },
+            documentRef: {
+              type: 'string',
+              format: 'at-uri',
+              description:
+                'Optional AT-URI of the full long-form blog record (e.g. site.standard.document, pub.leaflet.document, app.greengale.document, or com.whtwnd.blog.entry).',
+            },
+            documentCid: {
+              type: 'string',
+              format: 'cid',
+              description:
+                'Optional CID pinning a specific revision of documentRef.',
+            },
+            externalUrl: {
+              type: 'string',
+              format: 'uri',
+              maxLength: 1000,
+              description:
+                'Canonical web URL where the full long-form article is hosted.',
+            },
+            publicationName: {
+              type: 'string',
+              maxLength: 160,
+              description:
+                "Display name of the publication or AT blogging platform (e.g. 'Leaflet', 'Standard.site').",
+            },
+            coverImageUrl: {
+              type: 'string',
+              format: 'uri',
+              maxLength: 1000,
+              description:
+                'Optional resolved cover or OpenGraph image URL for the linked article.',
+            },
+            bskyPostUri: {
+              type: 'string',
+              format: 'at-uri',
+              description:
+                'Optional AT-URI of an associated Bluesky discussion post (e.g. from site.standard.document#bskyPostRef).',
             },
             containsSpoilers: {
               type: 'boolean',
-              description: 'Flag to allow the UI to blur the text.',
+              description: 'Flag allowing the UI to shield plot spoilers.',
             },
             createdAt: {
+              type: 'string',
+              format: 'datetime',
+            },
+            updatedAt: {
               type: 'string',
               format: 'datetime',
             },
@@ -999,6 +1372,7 @@ export function validate(
 }
 
 export const ids = {
+  OrgTitlegraphActorProfile: 'org.titlegraph.actor.profile',
   OrgTitlegraphCatalogCore: 'org.titlegraph.catalog.core',
   OrgTitlegraphCatalogCredit: 'org.titlegraph.catalog.credit',
   OrgTitlegraphCatalogEpisode: 'org.titlegraph.catalog.episode',
@@ -1010,6 +1384,9 @@ export const ids = {
   OrgTitlegraphDeliveryOffer: 'org.titlegraph.delivery.offer',
   OrgTitlegraphDeliveryScreening: 'org.titlegraph.delivery.screening',
   OrgTitlegraphDeliveryVenue: 'org.titlegraph.delivery.venue',
+  OrgTitlegraphSocialCollection: 'org.titlegraph.social.collection',
+  OrgTitlegraphSocialCollectionItem: 'org.titlegraph.social.collectionItem',
+  OrgTitlegraphSocialOpportunity: 'org.titlegraph.social.opportunity',
   OrgTitlegraphSocialRepresentation: 'org.titlegraph.social.representation',
   OrgTitlegraphSocialReview: 'org.titlegraph.social.review',
 } as const

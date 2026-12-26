@@ -37,15 +37,25 @@ export class OrgNS {
 
 export class OrgTitlegraphNS {
   _server: Server
+  actor: OrgTitlegraphActorNS
   catalog: OrgTitlegraphCatalogNS
   delivery: OrgTitlegraphDeliveryNS
   social: OrgTitlegraphSocialNS
 
   constructor(server: Server) {
     this._server = server
+    this.actor = new OrgTitlegraphActorNS(server)
     this.catalog = new OrgTitlegraphCatalogNS(server)
     this.delivery = new OrgTitlegraphDeliveryNS(server)
     this.social = new OrgTitlegraphSocialNS(server)
+  }
+}
+
+export class OrgTitlegraphActorNS {
+  _server: Server
+
+  constructor(server: Server) {
+    this._server = server
   }
 }
 
