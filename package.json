@@ -1,6 +1,6 @@
 {
   "name": "@titlegraph/lexicons",
-  "version": "0.1.17",
+  "version": "0.9.0",
   "description": "AT Protocol Lexicons for film, television, streaming availability, theatrical exhibition, festivals, and talent graphs.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
